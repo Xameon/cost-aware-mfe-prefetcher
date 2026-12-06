@@ -1,0 +1,39 @@
+{
+  "name": "cost-aware-mfe-prefetcher",
+  "version": "1.0.0",
+  "description": "Cost-aware predictive prefetching and N-gram transition modeling for Micro-Frontend architectures.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --clean && tsc",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "keywords": [
+    "micro-frontends",
+    "prefetch",
+    "module-federation",
+    "n-gram",
+    "performance"
+  ],
+  "author": "Andrii Shmalenko",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "[https://github.com/Xameon/cost-aware-mfe-prefetcher.git](https://github.com/Xameon/cost-aware-mfe-prefetcher.git)"
+  }
+}
