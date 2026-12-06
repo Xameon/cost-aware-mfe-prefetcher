@@ -10,9 +10,15 @@ export class NGramModel {
   }
 
   public record(event: NavigationEvent): void {
+    const weight = event.hits ?? 1;
     const bigramKey = `${event.prevRoute}->${event.currentRoute}`;
-    this.increment(this.bigramCounts, bigramKey, event.nextRoute);
-    this.increment(this.unigramCounts, event.currentRoute, event.nextRoute);
+    this.increment(this.bigramCounts, bigramKey, event.nextRoute, weight);
+    this.increment(
+      this.unigramCounts,
+      event.currentRoute,
+      event.nextRoute,
+      weight,
+    );
   }
 
   public recordMany(events: ReadonlyArray<NavigationEvent>): void {
@@ -42,13 +48,14 @@ export class NGramModel {
     table: Map<string, Map<string, number>>,
     contextKey: string,
     nextRoute: string,
+    weight = 1,
   ): void {
     let bucket = table.get(contextKey);
     if (!bucket) {
       bucket = new Map<string, number>();
       table.set(contextKey, bucket);
     }
-    bucket.set(nextRoute, (bucket.get(nextRoute) ?? 0) + 1);
+    bucket.set(nextRoute, (bucket.get(nextRoute) ?? 0) + weight);
   }
 
   private normalize(

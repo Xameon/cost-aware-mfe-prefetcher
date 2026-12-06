@@ -4,6 +4,7 @@ export interface NavigationEvent {
   prevRoute: string;
   currentRoute: string;
   nextRoute: string;
+  hits?: number;
 }
 
 export interface PrefetchGraph {
