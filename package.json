@@ -1,6 +1,6 @@
 {
   "name": "cost-aware-mfe-prefetcher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cost-aware predictive prefetching and N-gram transition modeling for Micro-Frontend architectures.",
   "type": "module",
   "main": "./dist/index.cjs",
